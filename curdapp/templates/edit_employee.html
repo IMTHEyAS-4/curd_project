@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h2>Edit Employee</h2>
+
+    <form method="POST" action="/edit/{{employee.id}}/">
+        {% csrf_token %}
+        <label>Name:</label>
+        <input type="text" name="name" value="{{ employee.user.first_name }}"><br><br>
+
+        <label>Email:</label>
+        <input type="email" name="email" value="{{ employee.user.email }}"><br><br>
+
+        <label>Phone:</label>
+        <input type="text" name="phone" value="{{ employee.phone }}"><br><br>
+
+        <label>Address:</label>
+        <textarea name="address">{{ employee.address }}</textarea><br><br>
+
+        <label>Department:</label>
+        <select name="department">
+            {% for dept in departments %}
+            <option value="{{ dept.id }}" {% if dept.id == employee.department_id %} selected {% endif %}>
+                {{ dept.name }}
+            </option>
+            {% endfor %}
+        </select><br><br>
+
+        <button type="submit">Update</button>
+    </form>
+
+</body>
+
+</html>

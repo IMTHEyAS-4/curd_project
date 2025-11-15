@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background: #333;
+            padding: 20px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+        }
+        .container:hover{
+            background: linear-gradient(to bottom, #ffffff, #000000);
+            transform: scale(1.02);
+        }
+
+        .title {
+            text-align: center;
+            font-size: 26px;
+            margin-bottom: 20px;
+            color: #222;
+        }
+
+        .menu {
+            list-style: none;
+            padding: 0;
+        }
+
+        .menu li {
+            margin: 15px 0;
+        }
+
+        .menu a {
+            display: block;
+            padding: 12px;
+            background: #4CAF50;
+            color: white;
+            text-align: center;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .menu a:hover {
+            background: #45a049;
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>Employee Management System</h1>
+    </div>
+
+    <div class="container">
+
+        <h2 class="title">Main Menu</h2>
+
+        <ul class="menu">
+            <li><a href="{% url 'employee_signup' %}">Employee Signup</a></li>
+            <li><a href="{% url 'employee_login' %}">Employee Login</a></li>
+
+            <li><a href="{% url 'admin_login' %}">Admin Login</a></li>
+
+        </ul>
+
+    </div>
+
+</body>
+
+</html>
